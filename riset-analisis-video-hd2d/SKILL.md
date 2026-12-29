@@ -5,7 +5,7 @@ description: Menganalisis video acuan bergaya HD-2D atau 2.5D stickman Shorts (s
 
 # riset-analisis-video-hd2d
 
-Skill acuan **100% terkunci** pada video referensi (`SnapVid.Net_...mp4`, durasi 59,9 detik) untuk mereplikasi gaya visual, kontinuitas peta dunia, rig karakter, properti, pencahayaan, kamera, transisi, subtitle per detik, dan alur cerita **2.5D / HD-2D Stickman Shorts**.
+Skill acuan **100% terkunci** pada video referensi (`SnapVid.Net_...mp4`, durasi sekitar 60 detik, resolusi 720x1280) untuk mereplikasi gaya visual, kontinuitas peta dunia, rig karakter, properti, pencahayaan, kamera, transisi, subtitle, dan alur cerita **2.5D / HD-2D Stickman Shorts**.
 
 ## Kapan Digunakan
 
@@ -16,7 +16,7 @@ Skill acuan **100% terkunci** pada video referensi (`SnapVid.Net_...mp4`, durasi
 ## Kontrak Kemiripan Wajib (Locked Visual DNA — Presisi Frame)
 
 1. **Background & Peta Dunia (World Map):**
-   - Gunung Slamet (siluet kerucut bergaris kabut) di latar jauh.
+   - Gunung kerucut berkabut di latar jauh.
    - Air terjun putih di sisi kiri pada *establishing shot* dan tebing batu ber-strata abu-kebiruan dengan *outline* gelap tipis.
    - Sungai *turquoise* dengan buih putih; hutan pakis & kelapa; sawah terasering (kering/retak saat kemarau, hijau/panen saat terairi); desa beratap merah/cokelat.
 2. **Aksen Neon Hijau & Tally Mark Persis:**
@@ -31,16 +31,17 @@ Skill acuan **100% terkunci** pada video referensi (`SnapVid.Net_...mp4`, durasi
    - **Whip-pan / motion-blur swipe** singkat (150–350 ms) antar adegan; **dashed arrow** kuning di lantai gua untuk arah belokan.
    - *Secondary motion* pada pakis/daun, debu/batu jatuh, cipratan air, dan hujan rintik saat longsor.
 5. **Subtitle & Suara:**
-   - Narasi Bahasa Indonesia lugas (~60 detik), *subtitle* putih tebal ber-*outline* hitam di *safe zone* bawah-tengah (1–3 kata per *beat*).
+   - Narasi Bahasa Indonesia lugas (~60 detik), *subtitle* putih tebal ber-*outline* hitam di *safe zone* bawah-tengah (1–3 kata per *beat*, mengikuti rentang waktu pada tabel).
    - Lapisan SFX: angin, denting linggis, gemuruh air, *whoosh* transisi, api unggun, gema gua, hujan rintik.
 
 ## Langkah Kerja
 
-1. **Audit 10 Pilar:** Kunci posisi air terjun, *layer* Z-depth, warna kostum merah/marun, gubuk beratap kayu/anyaman + papan *tally* hitam-putih, 4 garis *tally* putih di atas jendela, dan bingkai neon hijau.
+1. **Cek dan audit referensi:** Pastikan video acuan berdurasi sekitar 60 detik dan beresolusi 720x1280. Catat posisi air terjun, *layer* Z-depth, warna kostum merah/marun, gubuk beratap kayu/anyaman + papan *tally* hitam-putih, 4 garis *tally* putih di atas jendela, dan bingkai neon hijau.
 2. **Storyboard & Prompt Per Shot:** Gunakan *master anchor* yang sama di tiap *shot* (lihat `references/template-paket-produksi.md`) agar konsistensi terjaga.
-3. **Naskah VO & Subtitle:** Sinkronkan kalimat pendek dengan tabel *beat* per detik dan *SFX*.
-4. **Render 1080x1920 untuk HP:** Ekspor MP4 `9:16`, `30 fps`, `H.264 (libx264)`, `yuv420p`, `AAC 48kHz/192kbps`, `+faststart`:
+3. **Naskah VO & Subtitle:** Sinkronkan kalimat pendek dengan tabel rentang waktu dan *beat* subtitle 1–3 kata, serta *SFX*.
+4. **Render 1080x1920 untuk HP:** Ekspor MP4 berdurasi sekitar 60 detik, `9:16`, `30 fps`, `H.264 (libx264)`, `yuv420p`, `AAC 48kHz/192kbps`, `+faststart`:
    ```bash
    ffmpeg -i input_video.mp4 -i voice_over.mp3 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p" -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -movflags +faststart output_1080x1920.mp4
    ```
-5. **Validasi Pra-Upload:** Cek tidak ada *flip* air terjun, warna aksen petani tetap merah/marun, gubuk malam memakai atap kayu/anyaman + papan *tally* hitam-putih, 4 garis *tally* putih muncul di akhir, dan *subtitle* bebas dari UI Shorts/Reels/TikTok.
+5. **Bandingkan dan perbaiki:** Sebelum upload, bandingkan hasil render dengan video acuan frame demi frame pada timestamp yang sama (samakan skala tampilan untuk perbandingan). Identifikasi selisih visual, kontinuitas, gerak kamera, subtitle, dan audio; perbaiki lalu render ulang dan bandingkan lagi sampai sesuai.
+6. **Validasi Pra-Upload:** Pastikan durasi hasil sekitar 60 detik dan resolusi 1080x1920; cek tidak ada *flip* air terjun, warna aksen petani tetap merah/marun, gubuk malam memakai atap kayu/anyaman + papan *tally* hitam-putih, 4 garis *tally* putih muncul di akhir, dan *subtitle* bebas dari UI Shorts/Reels/TikTok.
