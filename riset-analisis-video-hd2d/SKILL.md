@@ -45,3 +45,18 @@ Skill acuan **100% terkunci** pada video referensi (`SnapVid.Net_...mp4`, durasi
    ```
 5. **Bandingkan dan perbaiki:** Sebelum upload, bandingkan hasil render dengan video acuan frame demi frame pada timestamp yang sama (samakan skala tampilan untuk perbandingan). Identifikasi selisih visual, kontinuitas, gerak kamera, subtitle, dan audio; perbaiki lalu render ulang dan bandingkan lagi sampai sesuai.
 6. **Validasi Pra-Upload:** Pastikan durasi hasil sekitar 60 detik dan resolusi 1080x1920; cek tidak ada *flip* air terjun, warna aksen petani tetap merah/marun, gubuk malam memakai atap kayu/anyaman + papan *tally* hitam-putih, 4 garis *tally* putih muncul di akhir, dan *subtitle* bebas dari UI Shorts/Reels/TikTok.
+
+## Aset dan Referensi Wajib (Gabungan v3 + v4)
+
+Skill ini wajib memakai aset visual dari v3, bukan hanya teks:
+
+- `assets/contact-sheet-60s.jpg` — lembar kontak frame video acuan 60 detik.
+- `assets/frame-2s.jpg`, `assets/frame-8s.jpg`, `assets/frame-14s.jpg`, `assets/frame-20s.jpg`, `assets/frame-28s.jpg`, `assets/frame-38s.jpg`, `assets/frame-45s.jpg`, `assets/frame-55s.jpg` — frame acuan per timestamp.
+- `assets/tekstur-tebing.jpg` — tekstur tebing batu berstrata.
+- `assets/tekstur-air.jpg` — tekstur air dan sungai turquoise.
+- `assets/tekstur-desa-sawah.jpg` — tekstur desa atap merah dan sawah terasering.
+- `references/map-palet-kamera.md` — peta dunia, palet warna, layer kedalaman, dan timing kamera.
+- `references/tekstur.md` — aturan tekstur harus mirip referensi.
+- `references/template-paket-produksi.md` — master anchor dan tabel beat produksi.
+
+Sebelum render, buka frame acuan dan crop tekstur di atas. Sesudah render, bandingkan hasil dengan frame acuan pada timestamp yang sama, perbaiki selisih tekstur, warna, kamera, subtitle, dan audio, lalu render ulang sebelum upload.
